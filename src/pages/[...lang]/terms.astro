@@ -1,5 +1,6 @@
 ---
-// The terms of use (en/ja/ko). Effective date in each file's meta line.
+// The terms of use (en/ja/ko). The effective date lives only in EFFECTIVE below;
+// each file's meta line has %EFFECTIVE%, formatted per locale here.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getLocale, localeStaticPaths } from '../../i18n/utils';
 import en from '../../legal/terms.en.html?raw';
@@ -10,7 +11,12 @@ import '../../styles/doc.css';
 export function getStaticPaths() {
   return localeStaticPaths();
 }
-const html = { en, ja, ko }[getLocale(Astro.currentLocale)];
+// Set to the day the terms are merged (= published).
+const EFFECTIVE = '2026-12-03';
+const locale = getLocale(Astro.currentLocale);
+const dateTag = { en: 'en-GB', ja: 'ja-JP', ko: 'ko-KR' }[locale];
+const effective = new Intl.DateTimeFormat(dateTag, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${EFFECTIVE}T00:00:00Z`));
+const html = { en, ja, ko }[locale].replace('%EFFECTIVE%', `<time datetime="${EFFECTIVE}">${effective}</time>`);
 ---
 <BaseLayout page="terms" bare>
   <article class="doc" set:html={html} />

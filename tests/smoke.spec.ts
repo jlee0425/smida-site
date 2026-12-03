@@ -112,7 +112,7 @@ test.describe('without JS', () => {
 });
 
 test('dist/ has no banned words and no unpublished drafts', () => {
-  const banned = /crossfit|hyrox|strava|크로스핏|하이록스|스트라바|スミダ|스미다|privacy\.html|terms\.html|\[DATE\]/i;
+  const banned = /crossfit|hyrox|strava|크로스핏|하이록스|스트라바|スミダ|스미다|privacy\.html|terms\.html|\[DATE\]|%EFFECTIVE%/i;
   // The privacy policy must name the Health Connect data the app reads (Play's Health Connect policy); no other page does.
   const health = /health connect|ヘルスコネクト|헬스 커넥트|heart rate|心拍|심박/i;
   const files: string[] = [];
