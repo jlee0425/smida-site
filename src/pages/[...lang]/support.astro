@@ -2,13 +2,14 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TestflightQr from '../../components/TestflightQr.astro';
 import { testflight } from '../../i18n/ui';
-import { getLocale, localeStaticPaths, useT } from '../../i18n/utils';
+import { getLocale, localeStaticPaths, pathFor, useT } from '../../i18n/utils';
 import '../../styles/doc.css';
 
 export function getStaticPaths() {
   return localeStaticPaths();
 }
-const { support: s } = useT(getLocale(Astro.currentLocale));
+const locale = getLocale(Astro.currentLocale);
+const { support: s, nav } = useT(locale);
 ---
 <BaseLayout page="support" bare>
   <div class="doc">
@@ -39,5 +40,6 @@ const { support: s } = useT(getLocale(Astro.currentLocale));
         ))
       }
     </div>
+    <p class="legal"><a href={pathFor(locale, 'terms')}>{nav.terms}</a> · <a href={pathFor(locale, 'privacy')}>{nav.privacy}</a></p>
   </div>
 </BaseLayout>

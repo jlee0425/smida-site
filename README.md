@@ -49,4 +49,4 @@ Alternatives, if ever needed (it's a plain static `dist/`): Netlify or Cloudflar
 
 ## Privacy / terms
 
-Drafts are kept out of the repo (`drafts/` is git-ignored) until approved; nothing links to them.
+The policy and the terms live in `src/legal/{privacy,terms}.{en,ja,ko}.html`, served at `/privacy/` and `/terms/` (plus `/ja/`, `/ko/`) and linked from the footer; Support links both. Unapproved drafts stay in `drafts/` (git-ignored); nothing links to them.
