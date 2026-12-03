@@ -1,7 +1,7 @@
 export const locales = ['en', 'ja', 'ko'] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = 'en';
-export const pages = ['', 'features', 'about', 'support', 'privacy'] as const;
+export const pages = ['', 'features', 'about', 'support', 'privacy', 'terms'] as const;
 export type Page = (typeof pages)[number];
 
 export const localeNames: Record<Locale, string> = { en: 'EN', ja: '日本語', ko: '한국어' };
@@ -27,7 +27,7 @@ type CardText = Record<
 
 export interface Dict {
   a11y: { main: string; footer: string; language: string; getInvolved: string; ogAlt: string };
-  nav: Record<'features' | 'about' | 'support' | 'privacy', string>;
+  nav: Record<'features' | 'about' | 'support' | 'privacy' | 'terms', string>;
   cta: { follow: string; beta: string; android: string; scan: string; band: string };
   meta: Record<Page, { title: string; description: string }>;
   hero: { story: string };
@@ -51,7 +51,7 @@ export interface Dict {
 
 const en: Dict = {
   a11y: { main: 'Main', footer: 'Footer', language: 'Language', getInvolved: 'Get involved', ogAlt: 'smida: Swedish for to forge. Functional fitness and hybrid race log.' },
-  nav: { features: 'Features', about: 'About', support: 'Support', privacy: 'Privacy' },
+  nav: { features: 'Features', about: 'About', support: 'Support', privacy: 'Privacy', terms: 'Terms' },
   cta: { follow: 'Follow @smida_fit', beta: 'Join the iPhone beta', android: 'Android? Email us', scan: 'Scan with your iPhone camera', band: 'Train with us from day one.' },
   meta: {
     '': { title: 'Smida: a training log for functional fitness', description: 'A training log for functional fitness and hybrid racing: timers, benchmarks, PRs. Built at a box in Tokyo.' },
@@ -59,6 +59,7 @@ const en: Dict = {
     about: { title: 'About · Smida', description: 'Smida is a training log built by a member of a box in Tokyo: local-first, no account. Smida is Swedish for to forge.' },
     support: { title: 'Support · Smida', description: 'Smida help: the timers, how PRs count, where your data lives, backups, and how to join the beta on iPhone or Android.' },
     privacy: { title: 'Privacy · Smida', description: 'What Smida keeps on your phone, what can leave it, Health Connect, backups, deletion and your rights.' },
+    terms: { title: 'Terms of use · Smida', description: 'The terms for using Smida: free to use, your data stays yours, a training log and not medical advice.' },
   },
   hero: {
     story: 'smida — Swedish for <em>to forge</em>',
@@ -190,7 +191,7 @@ const en: Dict = {
 // same message and facts per section, native wording and structure (owner feedback 2026-10-16).
 const ja: Dict = {
   a11y: { main: 'メインメニュー', footer: 'フッターメニュー', language: '言語', getInvolved: 'ベータに参加', ogAlt: 'Smida。スウェーデン語で「鍛える」という名前の、ボックスでのトレーニングを記録するアプリ。' },
-  nav: { features: '機能', about: 'Smidaのこと', support: 'サポート', privacy: 'プライバシー' },
+  nav: { features: '機能', about: 'Smidaのこと', support: 'サポート', privacy: 'プライバシー', terms: '利用規約' },
   cta: { follow: 'Instagramでフォロー', beta: 'iPhoneでベータに参加', android: 'Androidの方はメールで', scan: 'iPhoneのカメラで読み取ってください', band: '最初のベータメンバーになりませんか。' },
   meta: {
     '': { title: 'Smida｜WODと自己ベストを残すトレーニングログ', description: 'クラスのWODも、ハイブリッドレースの練習も、その場でさっと記録。タイマー、ベンチマーク、自己ベストをひとつのアプリにまとめました。東京のボックスで生まれたトレーニングログです。' },
@@ -198,6 +199,7 @@ const ja: Dict = {
     about: { title: 'Smidaのこと｜東京のボックス生まれのトレーニングログ', description: '東京のボックスに通うメンバーが、自分の記録のためにつくり始めたアプリです。アカウント登録はなく、データはスマホの中だけ。Smidaはスウェーデン語で「鍛える」。' },
     support: { title: 'サポート｜Smida', description: 'タイマーの種類、自己ベストの仕組み、データの保存先とバックアップ、iPhone・Androidのベータへの参加方法。困ったときはこちらへ。' },
     privacy: { title: 'プライバシーポリシー｜Smida', description: 'Smidaが端末に保存するもの、外に出ることがあるもの、ヘルスコネクト、バックアップ、削除、ご本人の権利について。' },
+    terms: { title: '利用規約｜Smida', description: 'Smidaの利用規約。無料で使えること、データはあなたのものであること、医療上の助言ではないことなど。' },
   },
   hero: {
     story: 'smida は、スウェーデン語で「<em>鍛える</em>」',
@@ -328,7 +330,7 @@ const ja: Dict = {
 
 const ko: Dict = {
   a11y: { main: '주 메뉴', footer: '하단 메뉴', language: '언어', getInvolved: '베타 신청', ogAlt: 'Smida. 스웨덴어로 ‘단련하다’라는 이름의, 박스 운동을 기록하는 앱.' },
-  nav: { features: '기능', about: '소개', support: '도움말', privacy: '개인정보 처리방침' },
+  nav: { features: '기능', about: '소개', support: '도움말', privacy: '개인정보 처리방침', terms: '이용약관' },
   cta: { follow: '인스타그램 팔로우', beta: 'iPhone 베타 참여', android: 'Android는 메일로 신청', scan: 'iPhone 카메라로 스캔하세요', band: '첫 베타 멤버가 되어 주세요.' },
   meta: {
     '': { title: 'Smida | 와드와 PR을 남기는 운동 기록 앱', description: '수업 와드부터 하이브리드 레이스 훈련까지, 운동 끝나고 바로 기록하세요. 타이머, 벤치마크, PR 관리를 앱 하나에 담았습니다. 도쿄의 한 박스에서 태어난 운동 기록 앱입니다.' },
@@ -336,6 +338,7 @@ const ko: Dict = {
     about: { title: '소개 | Smida', description: '도쿄의 한 박스 회원이 자기 기록을 남기려고 만들기 시작한 앱입니다. 가입 없이 쓰고, 데이터는 휴대폰에만 남습니다. Smida는 스웨덴어로 ‘단련하다’라는 뜻입니다.' },
     support: { title: '도움말 | Smida', description: '타이머 종류, PR이 잡히는 기준, 데이터 저장 위치와 백업, iPhone·Android 베타 신청 방법까지. 궁금한 점은 여기서 확인하세요.' },
     privacy: { title: '개인정보 처리방침 | Smida', description: 'Smida가 휴대폰에 저장하는 정보, 밖으로 나갈 수 있는 정보, 헬스 커넥트, 백업, 삭제, 정보주체의 권리.' },
+    terms: { title: '이용약관 | Smida', description: 'Smida 이용약관. 무료로 쓸 수 있고, 데이터는 이용자의 것이며, 의료 조언이 아니라는 점 등.' },
   },
   hero: {
     story: 'smida는 스웨덴어로 ‘<em>단련하다</em>’',

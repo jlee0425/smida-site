@@ -112,7 +112,7 @@ test.describe('without JS', () => {
 });
 
 test('dist/ has no banned words and no unpublished drafts', () => {
-  const banned = /crossfit|hyrox|strava|크로스핏|하이록스|스트라바|スミダ|스미다|privacy\.html|terms\.html/i;
+  const banned = /crossfit|hyrox|strava|크로스핏|하이록스|스트라바|スミダ|스미다|privacy\.html|terms\.html|\[DATE\]/i;
   // The privacy policy must name the Health Connect data the app reads (Play's Health Connect policy); no other page does.
   const health = /health connect|ヘルスコネクト|헬스 커넥트|heart rate|心拍|심박/i;
   const files: string[] = [];
@@ -124,7 +124,6 @@ test('dist/ has no banned words and no unpublished drafts', () => {
     return banned.test(t) || (!/privacy/.test(f) && health.test(t));
   });
   expect(hits).toEqual([]);
-  expect(files.some((f) => /terms/.test(f))).toBe(false);
 });
 
 for (const locale of locales) {
@@ -136,6 +135,7 @@ for (const locale of locales) {
     expect(mails).toEqual(['mailto:hello@smida.fit', 'mailto:hello@smida.fit?subject=Smida%20bug%20report']);
     const faq = page.locator('.faq details');
     await expect(faq).toHaveCount(7);
+    await expect(page.locator('main .doc p.legal a').first()).toHaveAttribute('href', pathFor(locale, 'terms'));
     await faq.first().locator('summary').click();
     await expect(faq.first().locator('p')).toBeVisible();
     // The header button is the iPhone TestFlight link, with the Android mailto beside it; no waitlist.
